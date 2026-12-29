@@ -35,3 +35,19 @@ returns an answer rather than eating your memory.
 
 Avoid `scipy.special.comb` with `exact=False` for large inputs. It works in
 floating point and will quietly hand you a slightly wrong integer.
+
+## Extension added by the FIBONACCI-AMBUSH leg (2026-12-29) — clearly marked, NOT the original article code
+
+`FA_pascal_ambush.py` is an **addition** by a downstream reader on this fork
+(`c0wb0yp0tat0/pascals-triangle-binomial-theorem`), for a research note on the
+"Fibonacci ambush" (a flywheel whose next round sums the prior two). Pascal's
+triangle is its combinatorial home: `C(n,k)=C(n-1,k-1)+C(n-1,k)` is exactly the
+two-prior-terms rule, and the shallow diagonals are the Fibonacci numbers.
+Stdlib-only (`math.comb`, the primitive this README recommends); it recomputes
+the fork's own `01_build_triangle.py` addition rule and `04_identities.py`
+identities, plus the four falsifiers (waste / sign-flip / saturation / cadence).
+Run: `python FA_pascal_ambush.py`; captured stdout is shipped alongside.
+
+The original MIT notice (Copyright (c) 2026 Kamrun Nahar) is kept verbatim and
+applies to this addition too. Original article code is unchanged; no original
+file was modified.

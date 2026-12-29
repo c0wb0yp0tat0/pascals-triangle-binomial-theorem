@@ -1,0 +1,37 @@
+==============================================================
+  PASCAL'S TRIANGLE = THE AMBUSH'S COMBINATORIAL HOME
+==============================================================
+  rows built by addition only (01_build_triangle.py rule):
+  n=0  [1]
+  n=1  [1, 1]
+  n=2  [1, 2, 1]
+  n=3  [1, 3, 3, 1]
+  n=4  [1, 4, 6, 4, 1]
+  n=5  [1, 5, 10, 10, 5, 1]
+  n=6  [1, 6, 15, 20, 15, 6, 1]
+  two prior terms feed each entry: C(n,k)=C(n-1,k-1)+C(n-1,k)
+  two-parent recurrence verified at every interior entry: True
+
+  C1 no-waste identities (04_identities.py, recomputed):
+  n=1  row sum    2 = 2^1 =    2   alternating sum = 0
+  n=2  row sum    4 = 2^2 =    4   alternating sum = 0
+  n=3  row sum    8 = 2^3 =    8   alternating sum = 0
+  n=4  row sum   16 = 2^4 =   16   alternating sum = 0
+  n=5  row sum   32 = 2^5 =   32   alternating sum = 0
+  n=6  row sum   64 = 2^6 =   64   alternating sum = 0
+  n=7  row sum  128 = 2^7 =  128   alternating sum = 0
+  n=8  row sum  256 = 2^8 =  256   alternating sum = 0
+  hockey stick 1+3+6+10+15 = 35 and C(7,3) = 35
+  the diagonal total is a single coefficient: nothing is discarded
+
+  shallow diagonals (Fibonacci): [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]
+  F(20)/F(19) from diagonals = 1.618033963
+  phi = 1.618033989;  gain > 1 -> the ambush compounds
+  no-waste identity sum(F[:k]) == F(k+1)-1: True
+
+  FALSIFIER: break the two-parent rule (waste / sign-flip / cap)
+  one parent discarded -> [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (gain 1, no compounding)
+  capped at S_MAX=21 -> [1, 1, 2, 3, 5, 8, 13, 21, 21, 21] (fixed point, gain 0)
+  sign-flip -> [1, 1, -2, 1, 1, -2, 1, 1] (oscillation, not compounding)
+==============================================================
+  done. FA extension: the ambush is a shallow diagonal.
